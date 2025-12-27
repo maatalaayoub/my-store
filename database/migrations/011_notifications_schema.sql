@@ -13,7 +13,7 @@
 CREATE TABLE IF NOT EXISTS notifications (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-    type TEXT NOT NULL,  -- Extensible string type (e.g., 'REPORT_ACCEPTED', 'REPORT_REJECTED')
+    type TEXT NOT NULL,  -- Extensible string type (e.g., 'EMAIL_CHANGED', 'ORDER_CONFIRMED')
     title TEXT NOT NULL,
     message TEXT NOT NULL,
     data JSONB DEFAULT '{}'::jsonb,  -- Dynamic payload for any notification type
@@ -27,10 +27,10 @@ COMMENT ON TABLE notifications IS 'User notifications table. Supports extensible
 -- Column comments
 COMMENT ON COLUMN notifications.id IS 'Unique notification identifier';
 COMMENT ON COLUMN notifications.user_id IS 'Reference to the user who receives this notification';
-COMMENT ON COLUMN notifications.type IS 'Notification type string (e.g., REPORT_ACCEPTED, REPORT_REJECTED). Extensible without schema changes.';
+COMMENT ON COLUMN notifications.type IS 'Notification type string (e.g., EMAIL_CHANGED, ORDER_CONFIRMED). Extensible without schema changes.';
 COMMENT ON COLUMN notifications.title IS 'Notification title for display';
 COMMENT ON COLUMN notifications.message IS 'Notification message body';
-COMMENT ON COLUMN notifications.data IS 'Dynamic JSONB payload containing type-specific data (e.g., reportId, status, reason)';
+COMMENT ON COLUMN notifications.data IS 'Dynamic JSONB payload containing type-specific data (e.g., orderId, itemId)';
 COMMENT ON COLUMN notifications.is_read IS 'Whether the notification has been read by the user';
 COMMENT ON COLUMN notifications.created_at IS 'Timestamp when the notification was created';
 
@@ -102,7 +102,7 @@ FOR INSERT
 TO service_role
 WITH CHECK (true);
 
--- Policy: Service role can do anything (for admin operations)
+-- Policy: Service role has full access (for backend operations)
 CREATE POLICY "Service role has full access"
 ON notifications
 FOR ALL
@@ -223,17 +223,25 @@ ALTER PUBLICATION supabase_realtime ADD TABLE notifications;
 -- 10. NOTIFICATION TYPE CONSTANTS (Documentation)
 -- =====================================================
 
--- These are the initial notification types supported:
+-- These are the notification types currently supported:
 -- 
--- REPORT_ACCEPTED - When admin accepts a user's report
---   data: { reportId: UUID, reportTitle: string }
+-- EMAIL_CHANGED - When user successfully changes their email
+--   data: { oldEmail: string, newEmail: string }
 --
--- REPORT_REJECTED - When admin rejects a user's report  
---   data: { reportId: UUID, reportTitle: string, reason?: string }
+-- EMAIL_VERIFICATION_SENT - When email verification is sent
+--   data: { email: string }
+--
+-- EMAIL_VERIFICATION_FAILED - When email verification fails
+--   data: { email: string, error: string }
+--
+-- EMAIL_VERIFIED - When email is successfully verified
+--   data: { email: string }
 --
 -- Future types can be added without schema changes:
--- - REPORT_COMMENT
--- - REPORT_MATCH_FOUND
+-- - ORDER_CONFIRMED
+-- - ORDER_SHIPPED
+-- - ORDER_DELIVERED
+-- - PAYMENT_RECEIVED
 -- - ACCOUNT_VERIFIED
 -- - SYSTEM_ANNOUNCEMENT
 -- - etc.

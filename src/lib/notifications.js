@@ -36,7 +36,7 @@ export const NotificationType = {
  * @param {string} params.type - Notification type (use NotificationType constants)
  * @param {string} params.title - Notification title
  * @param {string} params.message - Notification message body
- * @param {Object} [params.data={}] - Additional data payload (e.g., reportId, reason)
+ * @param {Object} [params.data={}] - Additional data payload (e.g., orderId, itemId)
  * @returns {Promise<{success: boolean, notification?: Object, error?: string}>}
  */
 export async function createNotification({ userId, type, title, message, data = {} }) {

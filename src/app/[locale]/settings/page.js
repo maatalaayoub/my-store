@@ -163,10 +163,10 @@ export default function Settings() {
                             <div className="flex items-center justify-between py-4">
                                 <div>
                                     <p className="font-semibold text-gray-900 dark:text-white">
-                                        {t('notifications.sightingAlerts.title')}
+                                        {t('notifications.orderUpdates.title')}
                                     </p>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">
-                                        {t('notifications.sightingAlerts.description')}
+                                        {t('notifications.orderUpdates.description')}
                                     </p>
                                 </div>
                                 <label className="relative inline-flex items-center cursor-pointer group">

@@ -5,9 +5,9 @@
     "markAllAsRead": "تحديد الكل كمقروء",
     "markAsRead": "تحديد كمقروء",
     "delete": "حذف",
-    "deleteConfirm": "هل أنت متأكد من حذف هذا الإشعار؟",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا الإشعار",
     "close": "إغلاق",
-    "viewReport": "عرض البلاغ",
+    "viewDetails": "عرض التفاصيل",
     "reason": "السبب:",
     "viewAll": "عرض جميع الإشعارات",
     "new": "جديد",
@@ -22,15 +22,16 @@
     "daysAgo": "منذ يوم واحد",
     "daysAgo_plural": "منذ {{count}} أيام",
     "types": {
-        "REPORT_ACCEPTED": "تم قبول البلاغ",
-        "REPORT_REJECTED": "تم رفض البلاغ",
-        "EMAIL_CHANGED": "تم تغيير البريد الإلكتروني"
+        "EMAIL_CHANGED": "تم تغيير البريد الإلكتروني",
+        "EMAIL_VERIFICATION_SENT": "تم إرسال بريد التحقق",
+        "EMAIL_VERIFICATION_FAILED": "فشل التحقق",
+        "EMAIL_VERIFIED": "تم التحقق من البريد الإلكتروني"
     },
     "messages": {
-        "reportAccepted": "تمت مراجعة بلاغك \"{{title}}\" وقبوله.",
-        "reportRejected": "تم رفض بلاغك \"{{title}}\".",
-        "reportRejectedWithReason": "تم رفض بلاغك \"{{title}}\". السبب: {{reason}}",
-        "emailChanged": "تم تغيير بريدك الإلكتروني من {{oldEmail}} إلى {{newEmail}}."
+        "emailChanged": "تم تغيير بريدك الإلكتروني من {{oldEmail}} إلى {{newEmail}}.",
+        "emailVerificationSent": "تم إرسال بريد التحقق إلى {{email}}.",
+        "emailVerificationFailed": "فشل التحقق من بريدك الإلكتروني. يرجى المحاولة مرة أخرى.",
+        "emailVerified": "تم التحقق من بريدك الإلكتروني بنجاح."
     },
     "errors": {
         "fetchFailed": "فشل تحميل الإشعارات",

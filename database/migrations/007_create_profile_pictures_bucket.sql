@@ -1,5 +1,5 @@
 -- =====================================================
--- L9ani Storage Setup: Create profile-pictures Bucket
+-- Storage Setup: Create profile-pictures Bucket
 -- =====================================================
 -- Run this in Supabase SQL Editor to set up the storage
 -- bucket for user profile pictures.

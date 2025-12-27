@@ -13,9 +13,9 @@
     },
     "notifications": {
         "title": "Notifications",
-        "sightingAlerts": {
-            "title": "Sighting Alerts",
-            "description": "Get notified when potential matches are found"
+        "orderUpdates": {
+            "title": "Order Updates",
+            "description": "Get notified about your order status and delivery"
         },
         "newDeviceLogin": {
             "title": "New Device Login",

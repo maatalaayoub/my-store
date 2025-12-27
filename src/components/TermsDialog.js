@@ -100,7 +100,7 @@ export default function TermsDialog({ isOpen, onAccept }) {
                                 </svg>
                             </div>
                             <p className="text-sm text-gray-700 dark:text-gray-300">
-                                {t('terms.point3') || 'You must not submit false reports or misuse the platform.'}
+                                {t('terms.point3') || 'You must not misuse the platform or engage in fraudulent activities.'}
                             </p>
                         </div>
                     </div>

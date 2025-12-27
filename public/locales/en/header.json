@@ -1,11 +1,11 @@
 {
-    "brand": "Lqani.ma",
+    "brand": "My Store",
     "notifications": "Notifications",
     "noNotifications": "No notifications",
     "notificationsDescription": "You're all caught up!",
     "alerts": "Alerts",
-    "upload": "Upload",
-    "uploadPhoto": "Upload Photo",
+    "shop": "Shop",
+    "browseProducts": "Browse Products",
     "quickActions": "Quick Actions",
     "menu": "Menu",
     "profile": "Profile"

@@ -506,7 +506,7 @@ export default function ProfilePage() {
                 setEmailChangeError(
                     <span>
                         {errorMessage} <br />
-                        <a href="mailto:support@lqani.ma" className="text-blue-500 underline hover:text-blue-600 mt-2 inline-block">
+                        <a href="mailto:support@mystore.com" className="text-blue-500 underline hover:text-blue-600 mt-2 inline-block">
                             Contact Support
                         </a>
                     </span>

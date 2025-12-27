@@ -222,7 +222,7 @@ export default function Header() {
     // Get notification icon based on type
     const getNotificationIcon = (type) => {
         switch (type) {
-            case 'REPORT_ACCEPTED':
+            case 'EMAIL_VERIFIED':
                 return (
                     <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center flex-shrink-0">
                         <svg className="w-4 h-4 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -230,7 +230,7 @@ export default function Header() {
                         </svg>
                     </div>
                 );
-            case 'REPORT_REJECTED':
+            case 'EMAIL_VERIFICATION_FAILED':
                 return (
                     <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0">
                         <svg className="w-4 h-4 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -536,9 +536,9 @@ export default function Header() {
 
                         {/* Modal Header */}
                         <div className={`px-4 sm:px-5 py-3 sm:py-4 flex items-center gap-3 ${
-                            selectedNotification.type === 'REPORT_ACCEPTED' 
+                            selectedNotification.type === 'EMAIL_VERIFIED' 
                                 ? 'bg-green-50 dark:bg-green-900/20' 
-                                : selectedNotification.type === 'REPORT_REJECTED'
+                                : selectedNotification.type === 'EMAIL_VERIFICATION_FAILED'
                                 ? 'bg-red-50 dark:bg-red-900/20'
                                 : 'bg-gray-50 dark:bg-gray-800/50'
                         }`}>

@@ -44,7 +44,7 @@ export default function PrivacyPolicy() {
                         </p>
                         <ul className="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
                             <li>{t('sections.dataCollection.items.personal')}</li>
-                            <li>{t('sections.dataCollection.items.photos')}</li>
+                            <li>{t('sections.dataCollection.items.orders')}</li>
                             <li>{t('sections.dataCollection.items.device')}</li>
                             <li>{t('sections.dataCollection.items.usage')}</li>
                         </ul>
@@ -57,7 +57,7 @@ export default function PrivacyPolicy() {
                             {t('sections.dataUsage.content')}
                         </p>
                         <ul className="list-disc list-inside space-y-2 text-gray-600 dark:text-gray-400">
-                            <li>{t('sections.dataUsage.items.matching')}</li>
+                            <li>{t('sections.dataUsage.items.orders')}</li>
                             <li>{t('sections.dataUsage.items.communication')}</li>
                             <li>{t('sections.dataUsage.items.improvement')}</li>
                             <li>{t('sections.dataUsage.items.security')}</li>

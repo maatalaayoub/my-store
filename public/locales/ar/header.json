@@ -1,11 +1,11 @@
 {
-    "brand": "Lqani.ma",
+    "brand": "متجرنا",
     "notifications": "الإشعارات",
     "noNotifications": "لا توجد إشعارات",
-    "notificationsDescription": "لا يوجد جديد حالياً!",
+    "notificationsDescription": "لا يوجد جديد حاليا!",
     "alerts": "التنبيهات",
-    "upload": "رفع",
-    "uploadPhoto": "رفع صورة",
+    "shop": "المتجر",
+    "browseProducts": "تصفح المنتجات",
     "quickActions": "إجراءات سريعة",
     "menu": "القائمة",
     "profile": "الحساب"

@@ -1,0 +1,26 @@
+{
+    "title": "Get in Touch",
+    "subtitle": "Have questions about our products or services? Need help with your order? We are here to support you every step of the way.",
+    "form": {
+        "title": "Send us a message",
+        "subjects": {
+            "techSupport": "Technical Support",
+            "general": "General Inquiry",
+            "partnership": "Partnership Inquiry"
+        },
+        "messagePlaceholder": "How can we help you?",
+        "submitButton": "Send Message"
+    },
+    "otherWays": {
+        "title": "Other Ways to Reach Us",
+        "email": "Email",
+        "hotline": "24/7 Hotline",
+        "liveChat": "Live Chat",
+        "availability": "Available 24/7"
+    },
+    "faq": {
+        "title": "Have Questions?",
+        "description": "Check out our FAQ section for quick answers to common questions.",
+        "button": "View FAQ"
+    }
+}

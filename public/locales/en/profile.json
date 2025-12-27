@@ -1,0 +1,180 @@
+{
+    "defaultUsername": "username",
+    "buttons": {
+        "editProfile": "Edit Profile",
+        "saving": "Saving...",
+        "saveChanges": "Save Changes"
+    },
+    "chooseAvatar": "Choose an Avatar",
+    "sections": {
+        "personalInfo": "Personal Information",
+        "accountStatus": "Account Status",
+        "security": "Security"
+    },
+    "labels": {
+        "userId": "User ID",
+        "memberSince": "Member Since",
+        "plan": "Plan",
+        "freeTier": "Free Tier",
+        "fullAccess": "Full Access"
+    },
+    "notSet": "Not set",
+    "passwordSetup": {
+        "title": "Set Account Password",
+        "description": "You signed in with Google. Set a password to also log in with your email and password.",
+        "banner": "Secure your account by setting a password",
+        "newPassword": "New Password",
+        "confirmPassword": "Confirm Password",
+        "requirements": {
+            "title": "Password requirements:",
+            "minLength": "At least 8 characters",
+            "number": "At least one number",
+            "symbol": "At least one special character (!@#$%^&*)"
+        },
+        "button": "Set Password",
+        "setting": "Setting password...",
+        "success": "Password set successfully! You can now log in with your email and password.",
+        "errors": {
+            "mismatch": "Passwords do not match",
+            "tooShort": "Password must be at least 8 characters",
+            "noNumber": "Password must contain at least one number",
+            "noSymbol": "Password must contain at least one special character",
+            "failed": "Failed to set password. Please try again."
+        }
+    },
+    "passwordChange": {
+        "title": "Change Password",
+        "description": "Update your account password. You'll need to enter your current password for verification.",
+        "currentPassword": "Current Password",
+        "newPassword": "New Password",
+        "confirmPassword": "Confirm New Password",
+        "requirements": {
+            "title": "Password requirements:",
+            "minLength": "At least 8 characters",
+            "number": "At least one number",
+            "symbol": "At least one special character (!@#$%^&*)"
+        },
+        "button": "Change Password",
+        "changing": "Changing password...",
+        "success": "Password changed successfully!",
+        "forgotPassword": {
+            "link": "Forgot your password?",
+            "sending": "Sending reset link...",
+            "sent": "Password reset link sent to your email!",
+            "error": "Failed to send reset link. Please try again."
+        },
+        "errors": {
+            "mismatch": "New passwords do not match",
+            "tooShort": "Password must be at least 8 characters",
+            "noNumber": "Password must contain at least one number",
+            "noSymbol": "Password must contain at least one special character",
+            "incorrectCurrent": "Current password is incorrect",
+            "failed": "Failed to change password. Please try again."
+        }
+    },
+    "errors": {
+        "sessionInvalid": "Session invalid (User not found). Please Sign Out and Log In again.",
+        "updateFailed": "Error updating profile: ",
+        "invalidCode": "Invalid verification code",
+        "verificationFailed": "Verification failed",
+        "resendFailed": "Failed to resend code",
+        "invalidEmail": "Please enter a valid email",
+        "emailInUse": "Email is already in use",
+        "requestFailed": "Failed to request email change",
+        "updateEmailFailed": "Failed to update email",
+        "verifyCodeFailed": "Failed to verify code",
+        "deleteFailed": "Failed to delete account. Please try again."
+    },
+    "username": {
+        "empty": "Username cannot be empty",
+        "tooShort": "Username must be at least 3 characters",
+        "tooLong": "Username cannot exceed 20 characters",
+        "startNumber": "Username cannot start with a number",
+        "invalidChars": "Only letters, numbers, \"_\" and \".\" are allowed",
+        "verifyError": "Could not verify username",
+        "available": "Username is available",
+        "taken": "Username is already taken"
+    },
+    "success": {
+        "profileUpdated": "Profile updated successfully!"
+    },
+    "profilePicture": {
+        "uploadTitle": "Upload Your Photo",
+        "uploadButton": "Upload Photo",
+        "removeButton": "Remove",
+        "uploading": "Uploading...",
+        "hint": "JPG, PNG, WebP or GIF. Max 5MB.",
+        "orChooseAvatar": "Or choose an avatar",
+        "success": "Profile picture updated!",
+        "removed": "Profile picture removed!",
+        "errors": {
+            "uploadFailed": "Failed to upload photo. Please try again.",
+            "removeFailed": "Failed to remove photo. Please try again.",
+            "invalidType": "Invalid file type. Only JPEG, PNG, WebP, and GIF are allowed.",
+            "tooLarge": "File too large. Maximum size is 5MB."
+        }
+    },
+    "verify": {
+        "button": "Verify",
+        "sending": "Sending...",
+        "emailSent": "Verification email sent! Check your inbox and click the link to verify your account.",
+        "success": {
+            "title": "Verified!",
+            "description": "Your account is now fully active."
+        }
+    },
+    "emailChange": {
+        "title": "Change Email",
+        "verifyPassword": {
+            "description": "Enter your password to continue with changing your email address.",
+            "placeholder": "Enter your password",
+            "button": "Continue",
+            "verifying": "Verifying..."
+        },
+        "passwordRequired": {
+            "title": "Password Required",
+            "description": "You need to set a password for your account before you can change your email address.",
+            "button": "Set Password"
+        },
+        "step1": {
+            "description": "Enter your new email address. We'll send a confirmation link to verify the change.",
+            "placeholder": "New Email Address",
+            "button": "Send Confirmation Link",
+            "sending": "Sending..."
+        },
+        "step2": {
+            "emailSentTitle": "Confirmation Email Sent!",
+            "emailSentDescription": "We've sent a confirmation link to your new email address. Please click the link to complete the email change.",
+            "checkInbox": "Check your inbox and spam folder.",
+            "closeButton": "Close"
+        },
+        "success": {
+            "emailUpdated": "Your email has been updated successfully!"
+        },
+        "errors": {
+            "invalidLink": "Invalid confirmation link",
+            "tokenExpired": "Confirmation link has expired. Please request a new one.",
+            "updateFailed": "Failed to update email. Please try again.",
+            "userNotFound": "User not found",
+            "passwordRequired": "Please enter your password",
+            "incorrectPassword": "Incorrect password. Please try again.",
+            "verificationFailed": "Password verification failed",
+            "rateLimit": "You can only change your email once every 24 hours. Please try again later."
+        }
+    },
+    "dangerZone": {
+        "title": "Danger Zone",
+        "deleteAccount": "Delete Account",
+        "description": "Permanently delete your account and all your data. This action cannot be undone.",
+        "confirmModal": {
+            "title": "Delete Account?",
+            "description": "Are you sure you want to delete your account? This action is",
+            "irreversible": "irreversible",
+            "suffix": "and ensures all your data is permanently removed."
+        },
+        "buttons": {
+            "confirm": "Confirm Delete",
+            "deleting": "Deleting..."
+        }
+    }
+}

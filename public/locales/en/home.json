@@ -1,0 +1,16 @@
+{
+    "hero": {
+        "title": "Welcome to",
+        "titleHighlight": "Our Store",
+        "subtitle": "Your one-stop destination for quality products. We are building something amazing for you.",
+        "learnMore": "Learn More",
+        "contactUs": "Contact Us"
+    },
+    "comingSoon": {
+        "title": "Store Coming Soon",
+        "description": "We are working hard to bring you an amazing shopping experience. Stay tuned for our grand opening!",
+        "feature1": "Quality Products",
+        "feature2": "Secure Payments",
+        "feature3": "Fast Delivery"
+    }
+}

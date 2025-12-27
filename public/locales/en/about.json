@@ -1,0 +1,30 @@
+{
+    "hero": {
+        "title": "About Our Store",
+        "subtitle": "Your trusted destination for quality products and exceptional service."
+    },
+    "mission": {
+        "title": "Our Mission",
+        "description": "We are committed to providing our customers with the best shopping experience, offering high-quality products at competitive prices with outstanding customer service."
+    },
+    "values": {
+        "title": "Our Core Values",
+        "quality": {
+            "title": "Quality First",
+            "description": "We carefully select every product to ensure it meets our high standards."
+        },
+        "service": {
+            "title": "Customer Service",
+            "description": "Your satisfaction is our top priority. We are always here to help."
+        },
+        "trust": {
+            "title": "Trust and Transparency",
+            "description": "We believe in honest dealings and building lasting relationships with our customers."
+        }
+    },
+    "cta": {
+        "title": "Start Shopping Today",
+        "description": "Discover our wide range of quality products and enjoy a seamless shopping experience.",
+        "button": "Browse Products"
+    }
+}

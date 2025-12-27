@@ -1,0 +1,643 @@
+@import "tailwindcss";
+@import "tailwindcss/utilities";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+.dark {
+  --background: #101828;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* Explicitly set body styles */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Smooth RTL/LTR transition */
+html {
+  transition: none;
+}
+
+/* Prevent margin/padding transitions during scroll/layout to avoid jitter */
+* {
+  transition-property: margin, padding;
+  transition-duration: 0ms;
+}
+
+/* Allow smooth hover transitions for cards and interactive elements */
+.group,
+.group > *,
+[class*="hover:"],
+[class*="transition"] {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow, filter;
+  transition-duration: 300ms;
+  transition-timing-function: ease-out;
+}
+
+/* Prevent layout shift during locale change */
+html[data-changing-locale="true"] * {
+  transition: none !important;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animated blob background */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Animated collapse/expand for email login form */
+.email-form-container {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s ease-out, opacity 0.3s ease-out;
+}
+
+.email-form-container.expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.email-form-container > .email-form-inner {
+  overflow: hidden;
+}
+
+/* Override react-phone-input-2 hover styles */
+.react-tel-input .country-list .country:hover,
+.react-tel-input .country-list .country.highlight {
+  background-color: #f3f4f6 !important;
+}
+
+.dark .react-tel-input .country-list .country:hover,
+.dark .react-tel-input .country-list .country.highlight {
+  background-color: #1e293b !important;
+  /* slate-800 */
+  color: #ffffff !important;
+}
+
+/* Ensure the dropdown itself matches the theme borders */
+.dark .react-tel-input .country-list {
+  background-color: #0f172a !important;
+  /* slate-900 */
+  border-color: #334155 !important;
+  /* slate-700 */
+  color: #ffffff !important;
+}
+
+/* Fix flag button hover in dark mode */
+.dark .react-tel-input .flag-dropdown:hover,
+.dark .react-tel-input .selected-flag:hover,
+.dark .react-tel-input .flag-dropdown.open,
+.dark .react-tel-input .flag-dropdown.open .selected-flag {
+  background-color: #334155 !important;
+  /* slate-700 */
+}
+
+/* ============================================
+   BUTTON HOVER ANIMATIONS
+   ============================================ */
+
+/* Base button transition for all interactive elements */
+button,
+a,
+.btn {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gradient button hover effect (primary buttons) */
+.btn-gradient {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-gradient:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+}
+
+.btn-gradient:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Outline button hover effect */
+.btn-outline {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-outline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-outline:hover::after {
+  opacity: 0.05;
+}
+
+.btn-outline:hover {
+  transform: translateY(-1px);
+  border-color: currentColor;
+}
+
+.btn-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Icon button hover effect */
+.btn-icon {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+}
+
+.btn-icon:active {
+  transform: scale(0.95);
+}
+
+/* Ripple effect for buttons */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.btn-ripple:active::after {
+  transform: scale(2);
+  opacity: 1;
+  transition: transform 0s, opacity 0s;
+}
+
+/* ============================================
+   SIDEBAR ANIMATIONS
+   ============================================ */
+
+/* Sidebar slide animation */
+.sidebar-slide {
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.sidebar-slide-rtl {
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Sidebar overlay fade */
+.sidebar-overlay {
+  transition: opacity 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+/* Sidebar menu items stagger animation */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sidebar-item {
+  animation: slideInFromLeft 0.3s ease forwards;
+  opacity: 0;
+}
+
+html[dir="rtl"] .sidebar-item {
+  animation: slideInFromRight 0.3s ease forwards;
+}
+
+.sidebar-item:nth-child(1) { animation-delay: 0.05s; }
+.sidebar-item:nth-child(2) { animation-delay: 0.1s; }
+.sidebar-item:nth-child(3) { animation-delay: 0.15s; }
+.sidebar-item:nth-child(4) { animation-delay: 0.2s; }
+.sidebar-item:nth-child(5) { animation-delay: 0.25s; }
+.sidebar-item:nth-child(6) { animation-delay: 0.3s; }
+.sidebar-item:nth-child(7) { animation-delay: 0.35s; }
+.sidebar-item:nth-child(8) { animation-delay: 0.4s; }
+.sidebar-item:nth-child(9) { animation-delay: 0.45s; }
+.sidebar-item:nth-child(10) { animation-delay: 0.5s; }
+
+/* ============================================
+   GENERAL UI ANIMATIONS
+   ============================================ */
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.dark .hover-lift:hover {
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Scale on hover */
+.hover-scale {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.hover-scale:active {
+  transform: scale(0.98);
+}
+
+/* Glow effect on hover */
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.dark .hover-glow:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Underline animation for links */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Pulse animation for notifications */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.notification-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ============================================
+   OPENLAYERS MAP STYLING - Modern & Stylish
+   ============================================ */
+
+/* Map container styling */
+.ol-viewport {
+  border-radius: 0.5rem;
+  cursor: pointer !important;
+}
+
+.ol-viewport canvas {
+  border-radius: 0.5rem;
+}
+
+/* Zoom controls styling - Glass morphism effect */
+.ol-zoom {
+  top: 12px;
+  left: auto !important;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: transparent !important;
+}
+
+.ol-zoom button {
+  width: 36px !important;
+  height: 36px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #374151 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 20px !important;
+  font-weight: 300 !important;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.ol-zoom button:hover {
+  background: rgba(249, 115, 22, 0.95) !important;
+  color: white !important;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35), 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ol-zoom button:active {
+  transform: scale(0.98);
+}
+
+.ol-zoom button:focus {
+  outline: none !important;
+}
+
+/* Dark mode zoom controls */
+.dark .ol-zoom button {
+  background: rgba(31, 41, 55, 0.95) !important;
+  color: #e5e7eb !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+.dark .ol-zoom button:hover {
+  background: rgba(249, 115, 22, 0.95) !important;
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4), 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Attribution styling - Minimal and clean */
+.ol-attribution {
+  bottom: 8px;
+  right: 8px;
+  max-width: calc(100% - 1rem);
+  background: transparent !important;
+}
+
+.ol-attribution:not(.ol-collapsed) {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ol-attribution ul {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ol-attribution button {
+  display: none !important;
+}
+
+.ol-attribution a {
+  color: #6b7280 !important;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.ol-attribution a:hover {
+  color: #f97316 !important;
+}
+
+.dark .ol-attribution:not(.ol-collapsed) {
+  background: rgba(17, 24, 39, 0.85) !important;
+}
+
+.dark .ol-attribution a {
+  color: #9ca3af !important;
+}
+
+.dark .ol-attribution a:hover {
+  color: #fb923c !important;
+}
+
+/* Hide rotate control */
+.ol-rotate {
+  display: none !important;
+}
+
+/* Smooth map interactions */
+.ol-viewport {
+  transition: filter 0.3s ease;
+}
+
+/* Map loading overlay style helper */
+.map-loading-overlay {
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+}
+
+.dark .map-loading-overlay {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+/* Custom Leaflet marker styling */
+.custom-map-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 0.5rem;
+}
+
+/* Leaflet zoom controls */
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #374151 !important;
+  border: none !important;
+  font-size: 18px !important;
+  font-weight: 300 !important;
+  transition: all 0.2s ease !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #f97316 !important;
+  color: white !important;
+}
+
+.leaflet-control-zoom a:first-child {
+  border-radius: 10px 10px 0 0 !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-radius: 0 0 10px 10px !important;
+}
+
+.dark .leaflet-control-zoom a {
+  background: rgba(31, 41, 55, 0.95) !important;
+  color: #e5e7eb !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background: #f97316 !important;
+  color: white !important;
+}
+
+/* Leaflet attribution */
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(4px);
+  padding: 2px 8px !important;
+  font-size: 10px !important;
+  border-radius: 4px !important;
+}
+
+.dark .leaflet-control-attribution {
+  background: rgba(17, 24, 39, 0.8) !important;
+  color: #9ca3af !important;
+}
+
+.leaflet-control-attribution a {
+  color: #6b7280 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #9ca3af !important;
+}
+
+/* Marker drop animation */
+@keyframes marker-drop {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Marker bounce animation */
+@keyframes marker-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
